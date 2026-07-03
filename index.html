@@ -1,0 +1,269 @@
+<!--
+Name: Coffee Roulette - GitHub Page
+Description: Single-page landing site explaining Coffee Roulette (coffeerouletteapp.com), built for GitHub Pages hosting and backlink exposure. Uses TeamBlend's actual design system (colors/fonts pulled from live site via Firecrawl branding extraction).
+Version: 4
+Conversation: https://claude.ai/chat/[CONVERSATION-ID]
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Roulette — Random coffee chats for your team</title>
+<meta name="description" content="Coffee Roulette pairs coworkers for a random coffee chat every round. No procurement, no spreadsheet — five minutes to set up. Try it at coffeerouletteapp.com.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F172A;
+    --panel:#1A2436;
+    --border:#272E3F;
+    --text:#F8FAFC;
+    --text-muted:#94A3B8;
+    --accent:#8B5CF6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  header.hero{padding:88px 0 56px;}
+  .logo-row{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:56px;
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  .logo-row svg{stroke:var(--accent);}
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:20px;
+  }
+  h1{
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:clamp(38px,6.5vw,68px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:13ch;
+  }
+  .lede{
+    font-size:19px;
+    max-width:50ch;
+    margin-top:22px;
+    color:var(--text-muted);
+  }
+  .cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-block;
+    background:transparent;
+    color:var(--text);
+    font-weight:500;
+    padding:13px 28px;
+    border-radius:9999px;
+    border:1px solid var(--border);
+    text-decoration:none;
+    font-size:15px;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{border-color:var(--accent);background:rgba(139,92,246,0.08);}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .btn-solid{background:var(--accent);border-color:var(--accent);}
+  .btn-solid:hover{background:#7C4FE0;border-color:#7C4FE0;}
+  .btn-ghost{color:var(--text-muted);text-decoration:underline;text-underline-offset:3px;font-size:15px;}
+
+  /* Signature element: live pairing card, matches TeamBlend's own component style */
+  .match-section{padding:8px 0 64px;}
+  .match-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    max-width:400px;
+    margin:0 auto;
+    padding:28px;
+  }
+  .match-head{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--text-muted);
+    padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px;
+  }
+  .match-head .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+    display:inline-block;margin-right:6px;
+  }
+  .match-pair{text-align:center;padding:10px 0 6px;}
+  .match-pair .names{
+    font-family:'Outfit',sans-serif;
+    font-size:22px;font-weight:600;
+  }
+  .match-pair .and{
+    display:block;font-size:12px;color:var(--accent);
+    letter-spacing:0.08em;margin:8px 0;
+  }
+  .match-foot{
+    font-size:13px;color:var(--text-muted);
+    text-align:center;margin-top:18px;
+  }
+  .reshuffle{
+    display:block;margin:18px auto 0;
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    padding:9px 20px;
+    border-radius:9999px;
+    cursor:pointer;
+    transition:border-color 0.15s ease;
+  }
+  .reshuffle:hover{border-color:var(--accent);}
+
+  section.explain{padding:56px 0;border-top:1px solid var(--border);}
+  .section-title{
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(26px,4vw,34px);
+    font-weight:600;
+    max-width:18ch;
+  }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;}
+  @media (max-width:720px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+  }
+  .card h3{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;margin-bottom:8px;}
+  .card p{font-size:14.5px;color:var(--text-muted);}
+  .num{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:10px;display:block;}
+
+  section.why{padding:56px 0;border-top:1px solid var(--border);}
+  .why ul{list-style:none;max-width:56ch;margin-top:20px;}
+  .why li{
+    padding:12px 0 12px 26px;
+    border-bottom:1px solid var(--border);
+    position:relative;
+    font-size:15.5px;
+    color:var(--text-muted);
+  }
+  .why li::before{content:"—";position:absolute;left:0;color:var(--accent);}
+
+  footer{padding:44px 0 60px;font-size:13px;color:var(--text-muted);}
+  footer a{text-decoration:underline;text-underline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){.btn,.reshuffle{transition:none;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="logo-row">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+    </svg>
+    TeamBlend
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">No procurement. No spreadsheet.</div>
+    <h1>A random coffee chat, every round.</h1>
+    <p class="lede">Coffee Roulette pairs people on your team at random for a short, no-agenda coffee catch-up. Skip the vendor evaluation and the manually-updated spreadsheet — set up a round in about five minutes, no approvals needed.</p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="https://coffeerouletteapp.com" target="_blank" rel="noopener">Try Coffee Roulette →</a>
+      <a class="btn-ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+</header>
+
+<section class="match-section">
+  <div class="wrap">
+    <div class="match-card">
+      <div class="match-head"><span><span class="dot"></span>Round 04</span><span>Marketing</span></div>
+      <div class="match-pair">
+        <span class="names" id="name-a">Priya</span>
+        <span class="and">paired with</span>
+        <span class="names" id="name-b">Marcus</span>
+      </div>
+      <div class="match-foot">This match brought to you by chance</div>
+    </div>
+    <button class="reshuffle" id="reshuffle" type="button">Shuffle another pair</button>
+  </div>
+</section>
+
+<section class="explain" id="how">
+  <div class="wrap">
+    <div class="section-title">How a round works</div>
+    <div class="grid">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Open a round</h3>
+        <p>Add the people who want in — or import a list — and start a round. No account required.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Everyone gets matched</h3>
+        <p>The tool randomly pairs people up, avoiding repeat matches from recent rounds where possible.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Grab a coffee</h3>
+        <p>Pairs sort out their own time. No forced format — just an easy reason to talk to someone new.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-title">Why it's worth a look</div>
+    <ul>
+      <li>Smart matching — avoids pairing people with their own team or manager, and tracks history to reduce repeat matches</li>
+      <li>No procurement cycle — skip the vendor form and the budget approval for a tool this simple</li>
+      <li>Replaces the spreadsheet someone's manually re-shuffling and re-sending every round</li>
+      <li>Nothing to install — runs in the browser, works for remote and in-office teams</li>
+      <li>Built for teams tired of coffee-matching bots buried in Slack settings</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Coffee Roulette is a no-friction alternative to spreadsheet-run pairing at <a href="https://coffeerouletteapp.com" target="_blank" rel="noopener">coffeerouletteapp.com</a>.
+  </div>
+</footer>
+
+<script>
+  const names = ["Priya","Marcus","Aroha","Ben","Leilani","Sam","Noa","Grace","Tane","Ivy","Rangi","Cleo"];
+  function pick(exclude){
+    let n;
+    do{ n = names[Math.floor(Math.random()*names.length)]; } while(n===exclude);
+    return n;
+  }
+  document.getElementById('reshuffle').addEventListener('click', function(){
+    const a = pick(null);
+    const b = pick(a);
+    document.getElementById('name-a').textContent = a;
+    document.getElementById('name-b').textContent = b;
+  });
+</script>
+
+</body>
+</html>
